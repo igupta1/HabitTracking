@@ -20,7 +20,7 @@ import {
   type WeightPoint,
   type DayMark,
 } from '@/lib/queries'
-import { toDay, formatDay } from '@/lib/day'
+import { toDay, formatDay, weekdayOf } from '@/lib/day'
 import { HabitRow } from '@/components/rows'
 import { WeeklyGroup } from '@/components/weekly'
 
@@ -63,8 +63,12 @@ function Column({
       <div className="space-y-4">
         {sectionsFor(who).map((section) => {
           // The day's rows, then — where the section has any — the week's
-          // goals folded up beneath them, one row per checklist.
-          const groups = checklistsIn(who, section)
+          // goals folded up beneath them, one row per checklist. The Sunday
+          // Checklist only shows on Sunday (6), the day it is for.
+          const sunday = weekdayOf(day.day) === 6
+          const groups = checklistsIn(who, section).filter(
+            (g) => g.name !== 'Sunday Checklist' || sunday
+          )
           return (
             <section key={section}>
               <h3 className="px-4 pb-1.5 text-xs font-medium uppercase tracking-wide text-neutral-500">

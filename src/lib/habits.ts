@@ -59,7 +59,7 @@ export function isFoodRating(v: unknown): v is FoodRating {
 }
 
 /**
- * The two states a SWE or Project task can be in, drawn as headings in this
+ * The two states a SWE, Project or Miscellaneous task can be in, drawn as headings in this
  * order. Stored in tasks.subcategory, so they are subcategories as far as the
  * filing, the drag and both writes are concerned — nothing else knows they
  * mean anything special.
@@ -144,7 +144,7 @@ export const HABITS: Record<UserId, Habit[]> = {
       // Two runs of rows rather than one: what is being worked on, and what is
       // waiting on someone else. Each is sorted on its own — priority first,
       // hand order inside a priority — and dragging a task across the heading
-      // is what moves it between them. Miscellaneous stays a single flat list.
+      // is what moves it between them. Project and Miscellaneous split the same way.
       categories: [{ name: 'SWE', subs: TASK_STATES }],
       // All three lists are ✕-to-finish.
       checks: false,
@@ -164,15 +164,16 @@ export const HABITS: Record<UserId, Habit[]> = {
       title: 'Miscellaneous',
       kind: 'tasks',
       section: 'Miscellaneous',
-      categories: [{ name: 'Miscellaneous', subs: [] }],
+      categories: [{ name: 'Miscellaneous', subs: TASK_STATES }],
       checks: false,
     },
 
     // The rest of the Project section: the outreach that has to happen daily
-    // for any of the list above it to matter. A plain check, no list of its
-    // own. The key predates the email half of the title; kept so its history
-    // stays attached.
-    { key: 'linkedin_followups', title: 'Email & LinkedIn Follow Ups', kind: 'toggle', section: 'Project' },
+    // for any of the list above it to matter. Plain checks, no list of their
+    // own. These were one "Email & LinkedIn" check until 11-30; that check's
+    // history stays on the LinkedIn half, which kept its key.
+    { key: 'email_followups', title: 'Email Follow Ups', kind: 'toggle', section: 'Project' },
+    { key: 'linkedin_followups', title: 'LinkedIn Follow Ups', kind: 'toggle', section: 'Project' },
 
     // The weigh-in leads, then the day's training, then the two it is easy to
     // forget. The four with `history`: the ones worth seeing a run of days for.
